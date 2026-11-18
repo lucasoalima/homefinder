@@ -1,0 +1,17 @@
+node_modules
+.next
+data/*.db*
+.env
+.env.local
+*.tsbuildinfo
+next-env.d.ts
+data/browser-profile/
+data/snapshots/
+data/photos/
+data/photo-probe/
+
+# Tudo que é gerado localmente (banco, fotos, HTML salvo dos sites, relatórios)
+data/
+# Páginas reais salvas dos portais: ficam só na sua máquina (conteúdo de terceiros).
+# Os testes que dependem delas são pulados quando a pasta não existe.
+tests/fixtures/*-snapshots-*/

@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Paleta "Dublin Bay": névoa marinha, granito do píer, verde-baía e amarelo-tojo (gorse). */
+:root {
+  --bg: 237 241 240;
+  --card: 255 255 255;
+  --ink: 27 42 48;
+  --muted: 94 110 115;
+  --line: 214 222 221;
+  --bay: 44 110 106;
+  --gorse: 176 132 20;
+  --rust: 162 64 47;
+  --moss: 66 122 72;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: 18 26 29;
+    --card: 26 36 40;
+    --ink: 227 236 235;
+    --muted: 150 166 168;
+    --line: 45 58 62;
+    --bay: 109 179 172;
+    --gorse: 222 184 82;
+    --rust: 226 122 102;
+    --moss: 125 190 130;
+    color-scheme: dark;
+  }
+}
+html { -webkit-text-size-adjust: 100%; }
+body { @apply bg-bg text-ink font-sans antialiased; padding-bottom: env(safe-area-inset-bottom); }
+:focus-visible { outline: 2px solid rgb(var(--bay)); outline-offset: 2px; border-radius: 6px; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+
+/* Marcadores do mapa: pílulas de preço ancoradas no ponto. */
+.af-pin {
+  transform: translate(-50%, -120%);
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font: 600 12px/1.4 -apple-system, system-ui, sans-serif;
+  background: rgb(var(--card));
+  color: rgb(var(--ink));
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+  cursor: pointer;
+  width: max-content;
+}
+.af-school { background: rgb(var(--bay)); color: white; }
+.af-approx { border: 1.5px dashed rgb(var(--gorse)); }
+@media (prefers-color-scheme: dark) {
+  .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9); }
+}

@@ -15,3 +15,18 @@ data/
 # Páginas reais salvas dos portais: ficam só na sua máquina (conteúdo de terceiros).
 # Os testes que dependem delas são pulados quando a pasta não existe.
 tests/fixtures/*-snapshots-*/
+
+# Environment and credentials
+.env.*
+.envrc
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+keystore.properties
+local.properties
+credentials.json
+secrets.json
